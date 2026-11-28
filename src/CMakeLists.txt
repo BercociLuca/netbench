@@ -3,6 +3,7 @@ add_library(netbench_core)
 target_sources(netbench_core
     PRIVATE
         stats.cpp
+        socket.cpp
 )
 
 target_include_directories(netbench_core

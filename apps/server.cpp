@@ -5,24 +5,8 @@
 #include <arpa/inet.h>    // inet_pton, inet_ntop
 #include <unistd.h>       // close
 #include <string.h>       // memset
-#include <time.h>         // clock_gettime, struct timespec
-#include <stdio.h>
-#include <stdlib.h>
 #include <errno.h>
-
-int receive_all(int fd, void *buf, size_t len) {
-    size_t received = 0;
-    while (received < len) {
-        ssize_t n = recv(fd, (char*)buf + received, len - received, 0);
-        if (n < 0) {
-            if (errno == EINTR) continue;
-            return -1;
-        }
-        if (n == 0) return -1;   // peer closed before sending everything
-        received += n;
-    }
-    return 0;
-}
+#include "netbench/socket.h"
 
 int main(){
     int server_socket = socket(AF_INET, SOCK_STREAM, 0);
@@ -64,14 +48,21 @@ int main(){
         return -1;
     }
 
-    char buffer[1024]={};
+    char buffer[BUFFER_SIZE]={};
 
-    if( receive_all(client_connection_socket, buffer, 14) == -1){
-        std::cerr<< "Error receiving: " << strerror(errno) << "\n";
-        return -1;
+    for(int i=0; i<10; i++){
+
+        if( receive_all(client_connection_socket, buffer, BUFFER_SIZE) == -1){
+            std::cerr<< "Error receiving: " << strerror(errno) << "\n";
+            return -1;
+        }
+
+        if ( send_all(client_connection_socket, buffer, BUFFER_SIZE) ==-1 ){
+            std::cerr<< "Error transmitting the message: " << strerror(errno) << "\n";
+            return -1;
+        }
     }
 
-    std::cout.write(buffer, 14);
 
     close(client_connection_socket);
     close(server_socket);
