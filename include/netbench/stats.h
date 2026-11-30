@@ -2,4 +2,12 @@
 #include <vector>
 #include <optional>
 
-std::optional<double> average(const std::vector<double>& v);
+namespace netbench {
+    std::optional<double> average(const std::vector<double>& v);
+
+    std::optional<double> min(const std::vector<double>& v);
+
+    std::optional<double> max(const std::vector<double>& v);
+    
+    std::optional<double> percentile(std::vector<double> v, double p);
+}

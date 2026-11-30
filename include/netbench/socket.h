@@ -5,6 +5,9 @@
 #include <cstddef>
 
 constexpr size_t BUFFER_SIZE=1024;
+constexpr size_t WARMUP=100;
+constexpr size_t MAX_PINGS=10000;
+constexpr size_t DEFAULT_PINGS=100;
 
 ssize_t send_all(int fd, const void *buf, size_t len);
 

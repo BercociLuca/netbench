@@ -9,6 +9,7 @@
 #include "netbench/socket.h"
 
 int main(){
+
     int server_socket = socket(AF_INET, SOCK_STREAM, 0);
     if(server_socket == -1){
         std::cerr << "Error creating the socket: " << strerror(errno) << "\n";
@@ -48,12 +49,29 @@ int main(){
         return -1;
     }
 
+    uint32_t options[10] = {};
+
+    if( receive_all(client_connection_socket, options, sizeof(options)) == -1){
+        std::cerr<< "Error receiving the options list: " << strerror(errno) << "\n";
+        return -1;
+    }
+
+    for(auto &i:options)
+        i=ntohl(i);
+    
+    size_t nr_pings = static_cast<size_t>(options[0]);
+
+    if( nr_pings > MAX_PINGS + WARMUP){
+        std::cerr<< "Error - number of requested pings exceeds "<< MAX_PINGS << "\n";
+        return -1;
+    }
+
     char buffer[BUFFER_SIZE]={};
 
-    for(int i=0; i<10; i++){
+    for(size_t i=0; i<nr_pings; i++){
 
         if( receive_all(client_connection_socket, buffer, BUFFER_SIZE) == -1){
-            std::cerr<< "Error receiving: " << strerror(errno) << "\n";
+            std::cerr<< "Error receiving the message: " << strerror(errno) << "\n";
             return -1;
         }
 

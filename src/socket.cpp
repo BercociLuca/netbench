@@ -1,7 +1,9 @@
+#include "netbench/socket.h"
 #include <sys/socket.h>   // socket, bind, listen, accept, connect, send, recv
 #include <sys/types.h>
 #include <cerrno>
 #include <cstddef>
+
 
 
 ssize_t send_all(int fd, const void *buf, size_t len) {
