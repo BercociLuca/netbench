@@ -1,4 +1,5 @@
 build*/
 .vscode/
 .cache/
+results/
 compile_commands.json
